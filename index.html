@@ -44,15 +44,9 @@
   </iframe>
 
   <script>
-    (function registrarServiceWorkerBasico_() {
-      if ('serviceWorker' in navigator) {
-        var swCodigo = "self.addEventListener('install', function(e) { self.skipWaiting(); });" +
-          "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });";
-        var blob = new Blob([swCodigo], { type: 'application/javascript' });
-        var swUrl = URL.createObjectURL(blob);
-        navigator.serviceWorker.register(swUrl).catch(function() {});
-      }
-    })();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
+    }
   </script>
 </body>
 </html>
